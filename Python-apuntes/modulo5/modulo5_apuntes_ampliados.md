@@ -1,12 +1,12 @@
 # Módulo 5 · Introducción a la programación orientada a objetos
 
-Apuntes ampliados de la parte de POO trabajada el 25 de noviembre de 2026, a partir del PDF general de Ana Isabel Vegas, los ejemplos de la profesora y tus notas y ejercicios. Actualización: 25 de noviembre de 2026.
+Apuntes ampliados de POO a partir del PDF general de Ana Isabel Vegas, los ejemplos de la profesora y tus notas y ejercicios. Primera versión: 25 de noviembre de 2026. Actualización: 30 de noviembre de 2026.
 
-**Estado:** primera parte del módulo 5, centrada en clases, objetos, atributos, métodos y composición. Es lo que aparece desarrollado en tus notas de hoy y en los tres archivos Python del ZIP de POO disponible. El documento se podrá ampliar cuando haya material nuevo.
+**Estado:** parte de POO ampliada con los siete archivos Python disponibles en `Ejemplo14_POO.zip`. Incluye clases, objetos, atributos, métodos, composición, encapsulamiento, validación, herencia y sobrescritura. Se conservan los apartados iniciales y se desarrollan las novedades en los apartados 18–22. La herencia múltiple y los ficheros quedan situados en el mapa del módulo; no hay ejemplos nuevos de esos temas en el ZIP revisado.
 
-**Aclaración sobre los archivos:** el ejemplo de POO está en `Ejemplo14_POO.zip`, aunque en la petición se mencionaba el ejemplo 11. `Ejemplo11_Excepciones.zip` corresponde al módulo 4. Para estos apuntes se han revisado los tres archivos del ejemplo 14: `clases_objetos.py`, `ejercicio1.py` y `ejercicio2.py`, junto con tus dos ejercicios del módulo 5.
+**Material revisado:** `clases_objetos.py`, `ejercicio1.py` y `ejercicio2.py`, ya integrados en la primera versión, y los cuatro archivos incorporados después: `encapsulacion.py`, `ejercicio3.py`, `herencia.py` y `ejercicio4.py`. Este último solo contiene el enunciado; su solución en estos apuntes es una propuesta propia identificada como tal. Se mantienen también tus notas y los dos ejercicios personales del módulo 5.
 
-**Alcance en el PDF general:** el módulo 5 comienza en la p. 68; clases y objetos están en pp. 69–70 y composición en pp. 71–72. Después aparecen encapsulamiento, pp. 73–75; herencia y herencia múltiple, pp. 76–79; y ficheros, pp. 80–83. Aquí se desarrollan las pp. 69–72 y se deja un mapa breve de continuación. No se da por explicado en clase todo lo que figura después en el PDF.
+**Alcance en el PDF general:** el módulo 5 comienza en la p. 68; clases y objetos están en pp. 69–70 y composición en pp. 71–72. Después aparecen encapsulamiento, pp. 73–75; herencia y herencia múltiple, pp. 76–79; y ficheros, pp. 80–83. Aquí se desarrollan los conceptos de las pp. 69–77 que aparecen en los ejemplos actuales y se añade la práctica de figuras del ZIP. Las pp. 78–83 quedan como mapa de continuación. No se da por explicado en clase todo lo que figura después en el PDF.
 
 **Cómo leerlo:** **Aclaración** precisa una idea; **Corrección** señala un detalle del material que puede llevar a confusión; **Complemento opcional** conecta con tus proyectos o amplía el tema. Los ejemplos adaptados no sustituyen los originales. Se conservan [modulo5.md](modulo5.md), [ejercicio5-1.py](ejercicio5-1.py) y [ejercicio5-2.py](ejercicio5-2.py).
 
@@ -31,9 +31,14 @@ Los bloques `python` son completos y se pueden ejecutar por separado. Algunas cl
 15. [Errores frecuentes y cómo reconocerlos](#15-errores-frecuentes-y-cómo-reconocerlos)
 16. [Aplicación a tu ámbito: un borrador editorial](#16-aplicación-a-tu-ámbito-un-borrador-editorial)
 17. [Práctica guiada con soluciones](#17-práctica-guiada-con-soluciones)
-18. [Qué viene después en el módulo 5](#18-qué-viene-después-en-el-módulo-5)
-19. [Repaso de ideas y correcciones](#19-repaso-de-ideas-y-correcciones)
-20. [Fuentes y mapa del material integrado](#20-fuentes-y-mapa-del-material-integrado)
+18. [Encapsulamiento: controlar el acceso y validar datos](#18-encapsulamiento-controlar-el-acceso-y-validar-datos)
+19. [Ejercicio 3: Empleado encapsulado y reglas de modificación](#19-ejercicio-3-empleado-encapsulado-y-reglas-de-modificación)
+20. [Herencia: Empleado es una Persona](#20-herencia-empleado-es-una-persona)
+21. [Ejercicio 4: Figura, Circulo y Rectangulo](#21-ejercicio-4-figura-circulo-y-rectangulo)
+22. [Aplicación a tu ámbito: varias formas de preparar un borrador](#22-aplicación-a-tu-ámbito-varias-formas-de-preparar-un-borrador)
+23. [Qué queda pendiente en el módulo 5](#23-qué-queda-pendiente-en-el-módulo-5)
+24. [Repaso de ideas y correcciones](#24-repaso-de-ideas-y-correcciones)
+25. [Fuentes y mapa del material integrado](#25-fuentes-y-mapa-del-material-integrado)
 
 ## 1. Qué aporta la POO y qué ya conocías
 
@@ -141,7 +146,7 @@ print(isinstance(persona, Persona))
 
 `class` inicia la definición; `Persona` es el nombre elegido; `:` abre el bloque. `pass` permite dejarlo vacío de momento. La convención es usar nombres de clase como `Persona`, `Direccion` o `ArticuloEditorial`, y nombres de métodos como `mostrar_info`.
 
-No es obligatorio escribir un `__init__` vacío. La clase mínima anterior se puede instanciar sin que lo definas. Más adelante, cuando haya herencia, podrá utilizarse un inicializador heredado.
+No es obligatorio escribir un `__init__` vacío. La clase mínima anterior se puede instanciar sin que lo definas. Cuando una clase hereda de otra, puede utilizar un inicializador heredado; se desarrolla en el apartado 20.
 
 ### 3.2. Añadir un estado inicial con __init__
 
@@ -181,7 +186,7 @@ class Persona:                         # Definición de la clase.
 persona = Persona("María", 35)         # Argumentos al crear la instancia.
 ```
 
-En estas clases sencillas, `nombre` y `edad` se declaran en `__init__`, no en `class Persona(nombre, edad)`. Los paréntesis de la cabecera de una clase se utilizarán, entre otras cosas, para indicar clases base cuando estudiéis herencia.
+En estas clases sencillas, `nombre` y `edad` se declaran en `__init__`, no en `class Persona(nombre, edad)`. Los paréntesis de la cabecera de una clase se utilizarán, entre otras cosas, para indicar clases base al definir herencia, como en el apartado 20.
 
 ### 3.4. «Solo se permite un constructor»
 
@@ -1013,7 +1018,7 @@ En aplicaciones y agentes también encontrarás clases que representan mensajes,
 
 ## 17. Práctica guiada con soluciones
 
-Estas prácticas consolidan la parte de hoy. Intenta resolverlas antes de leer la solución; no son preguntas confirmadas de examen.
+Estas prácticas consolidan la parte inicial de clases y composición. Intenta resolverlas antes de leer la solución; no son preguntas confirmadas de examen.
 
 ### 17.1. Predecir una salida: alias o copia
 
@@ -1119,32 +1124,634 @@ Responde en voz alta:
 
 **Respuestas:** la primera versión recibe los operandos en cada método; la segunda los conserva desde `__init__`. Los atributos proceden de la inicialización. No hacen falta los parámetros adicionales si no se utilizan. Las operaciones ya ejecutadas y mostradas permanecen; la captura del error no deshace lo anterior.
 
-## 18. Qué viene después en el módulo 5
+## 18. Encapsulamiento: controlar el acceso y validar datos
 
-Este es el mapa del PDF, no una afirmación de que ya se haya explicado oralmente. Tus notas de hoy terminan en composición y el ZIP disponible no contiene archivos de encapsulamiento, herencia o ficheros.
+**Fuentes:** `Ejemplo14_POO/encapsulacion.py` y PDF general, pp. 73–75. Este contenido se incorpora en la actualización del 30 de noviembre.
 
-| Tema | Páginas | Idea inicial | Relación con lo de hoy |
-|---|---|---|---|
-| Encapsulamiento | 73–75 | Ofrecer operaciones para gestionar datos y mantener reglas del objeto. | Que un método controle un cambio, como reservar una plaza. |
-| Herencia | 76–77 | Definir una clase a partir de otra y ampliar o adaptar su comportamiento. | Diferenciar «es un tipo de» de «tiene un». |
-| Herencia múltiple | 78–79 | Una clase puede tener varias clases base. | Habrá que entender qué comportamiento se busca en cada base. |
-| Ficheros | 80–83 | Leer, escribir y gestionar archivos de texto. | Conservar información más allá de una ejecución. |
+Encapsular consiste en reunir datos y operaciones en un objeto y definir cómo se consultan o cambian esos datos. La finalidad práctica de estos ejemplos es mantener unas reglas: si una fecha admite meses del 1 al 12, una operación de modificación debe comprobar ese requisito.
 
-### 18.1. Encapsulamiento: atención al término «privado»
+El archivo empieza con una clase de atributos públicos y después introduce otra que utiliza atributos con prefijo `__`, getters y setters. Así permite comparar una modificación directa con una modificación que pasa por un método de validación.
 
-El PDF presenta atributos y métodos con prefijo `__` como privados. **Aclaración:** en Python ese prefijo provoca una transformación del nombre para evitar colisiones; no crea una barrera absoluta de acceso ni protege información sensible. El prefijo simple `_` expresa por convención que algo es interno. `__init__`, con guiones bajos también al final, es un método especial y no un ejemplo de atributo privado.
+### 18.1. La fecha con atributos públicos
 
-Este matiz se ampliará con los ejemplos correspondientes. Encapsular no consiste solo en añadir guiones bajos: también implica definir qué operaciones ofrece un objeto para conservar sus reglas.
+```python
+class Fecha:
+    def __init__(self, dia, mes, anyo):
+        self.dia = dia
+        self.mes = mes
+        self.anyo = anyo
 
-### 18.2. Composición frente a herencia
+    def mostrar_fecha(self):
+        return f"{self.dia}/{self.mes}/{self.anyo}"
 
-Un cliente **tiene una dirección**: composición en el vocabulario del curso. Una clase especializada que **es un tipo de otra** podría plantearse con herencia. No conviene usar herencia solo porque dos clases se relacionen.
+hoy = Fecha(2645, -110, 20267765)
+hoy.dia = 5432
+print(hoy.mostrar_fecha())
+```
 
-Por ejemplo, una inscripción tiene un participante y un taller; no es un subtipo de participante ni de taller. Esa estructura encaja con los atributos que acabas de practicar.
+Salida:
 
-## 19. Repaso de ideas y correcciones
+```text
+5432/-110/20267765
+```
 
-### 19.1. Qué deberías poder hacer con esta parte
+Python no sabe que esos atributos deben representar una fecha. Para el intérprete son tres valores que hemos guardado; no aparecen comprobaciones automáticas por llamar a la clase `Fecha` o a un atributo `mes`.
+
+Un atributo público no es un error por sí mismo. El problema de esta primera versión es que no hay código que haga cumplir las reglas de la fecha.
+
+### 18.2. Getters y setters
+
+Un **getter** es un método para consultar un dato. Un **setter** es un método para modificarlo; puede comprobar el valor antes de guardarlo.
+
+| Método del ejemplo | Papel | Cómo se llama |
+|---|---|---|
+| `getDia()` | Devuelve el día actual. | `fecha.getDia()` |
+| `setDia(dia)` | Comprueba y, si procede, cambia el día. | `fecha.setDia(26)` |
+| `getMes()` | Devuelve el mes actual. | `fecha.getMes()` |
+| `setMes(mes)` | Comprueba y, si procede, cambia el mes. | `fecha.setMes(11)` |
+| `getAnyo()` | Devuelve el año actual. | `fecha.getAnyo()` |
+| `setAnyo(anyo)` | Comprueba y, si procede, cambia el año. | `fecha.setAnyo(2026)` |
+
+En esta parte se conservan los nombres del ZIP, escritos como `getDia` y `setDia`, para facilitar la comparación. Podrían llamarse `obtener_dia` y `cambiar_dia`; el nombre por sí solo no aporta validación: la aporta el cuerpo del método.
+
+### 18.3. FechaEncapsulada: versión de estudio del ejemplo
+
+El código siguiente conserva las reglas, los valores iniciales y el comportamiento de los métodos de la profesora. La única adaptación de ejecución es capturar el acceso final a `__mes` para poder ver también las líneas posteriores.
+
+```python
+class FechaEncapsulada:
+    def __init__(self, dia, mes, anyo):
+        self.__dia = 0
+        self.__mes = 0
+        self.__anyo = 0
+        self.setDia(dia)
+        self.setMes(mes)
+        self.setAnyo(anyo)
+
+    def getDia(self):
+        return self.__dia
+
+    def setDia(self, dia):
+        if 1 <= dia <= 31:
+            self.__dia = dia
+        else:
+            print("Dia no valido")
+
+    def getMes(self):
+        return self.__mes
+
+    def setMes(self, mes):
+        if 1 <= mes <= 12:
+            self.__mes = mes
+        else:
+            print("Mes no valido")
+
+    def getAnyo(self):
+        return self.__anyo
+
+    def setAnyo(self, anyo):
+        if anyo == 2026 or anyo == 2027:
+            self.__anyo = anyo
+        else:
+            print("Año no valido")
+
+    def mostrar_fecha(self):
+        return f"{self.__dia}/{self.__mes}/{self.__anyo}"
+
+hoy = FechaEncapsulada(2645, -110, 20267765)
+hoy.setDia(26)
+
+try:
+    print(hoy.__mes)
+except AttributeError:
+    print("No se encuentra __mes mediante ese nombre externo.")
+
+print("Mes consultado con getter:", hoy.getMes())
+print(hoy.mostrar_fecha())
+```
+
+Salida:
+
+```text
+Dia no valido
+Mes no valido
+Año no valido
+No se encuentra __mes mediante ese nombre externo.
+Mes consultado con getter: 0
+26/0/0
+```
+
+Recorrido:
+
+1. El inicializador coloca `0` en los tres atributos internos.
+2. Llama a los setters con los datos recibidos.
+3. Los tres datos son rechazados; se muestran avisos y los atributos siguen valiendo `0`.
+4. `setDia(26)` acepta el nuevo valor y cambia solo el día.
+5. El acceso externo a `hoy.__mes` produce `AttributeError`.
+6. El getter consulta el atributo interno, que todavía vale `0`.
+
+**Comportamiento del original:** `print(hoy.__mes)` está fuera de un `try`. Al ejecutarse, detiene el programa con `AttributeError`; por eso su última línea `print(hoy.mostrar_fecha())` no llega a ejecutarse. La salida `26/0/0` de estos apuntes se ve gracias a la captura añadida.
+
+### 18.4. Qué significa el prefijo __ en Python
+
+En el código de la clase, `self.__mes` se transforma en un nombre que incluye la clase, aproximadamente `_FechaEncapsulada__mes`. Este mecanismo se llama *name mangling* y evita ciertas colisiones de nombres, especialmente al heredar.
+
+**Corrección a los comentarios del ZIP:** no es una prohibición absoluta de acceso desde fuera. El nombre transformado sigue siendo accesible, aunque no debería formar parte de la interfaz que utiliza el resto del programa. Tampoco hace falta convertir todos los atributos en privados para que exista encapsulamiento.
+
+| Nombre | Qué expresa |
+|---|---|
+| `mes` | Atributo público ordinario. |
+| `_mes` | Convención de uso interno. |
+| `__mes` | Nombre transformado dentro de la clase. |
+| `__init__` | Método especial; tiene guiones bajos al principio y al final y no pertenece al caso anterior. |
+
+Además, en estas clases una asignación externa como `hoy.__mes = 12` puede crear **otro atributo** con el nombre literal `__mes`. No cambia necesariamente el atributo que lee `getMes()`. Por eso no sirve para reemplazar el setter. Lo mismo ocurriría al escribir `hoy.dia = 5432` después de definir los datos internos como `self.__dia`.
+
+La interfaz prevista del ejemplo son los métodos públicos: `getMes()` y `setMes(...)`. Los getters devuelven valores; los setters de este archivo no devuelven un indicador de éxito: su retorno es `None` tanto si aceptan el dato como si imprimen un aviso.
+
+### 18.5. Validar campos por separado no garantiza una fecha válida
+
+Hay dos limitaciones distintas:
+
+- Los valores iniciales `0` pueden permanecer tras una entrada inválida. Mostrar un aviso no impide que se termine de crear un objeto con esos valores.
+- Comprobar día entre 1 y 31 y mes entre 1 y 12 permite combinaciones imposibles, como el 31 de febrero. No se comprueban la duración de cada mes ni los años bisiestos. Tampoco hay una comprobación específica que exija enteros.
+
+La restricción de año a `2026` o `2027` es una condición del ejercicio, no una regla general de las fechas. No se actualiza sola cuando cambia el año real.
+
+Una **invariante** es una condición que debería mantenerse en todo estado válido del objeto. Si la clase promete representar fechas reales, esa promesa requiere una validación conjunta, no solo tres intervalos independientes.
+
+### 18.6. Complemento opcional: validar la fecha completa
+
+Ya habías visto `datetime` en el módulo 4. Podemos utilizar `date` para validar la combinación y conservar la regla de años del ejercicio. Esta es una propuesta adicional, no la solución del ZIP.
+
+```python
+from datetime import date
+
+class FechaValidada:
+    def __init__(self, dia, mes, anyo):
+        self.cambiar_fecha(dia, mes, anyo)
+
+    def cambiar_fecha(self, dia, mes, anyo):
+        if anyo not in (2026, 2027):
+            raise ValueError("El año debe ser 2026 o 2027.")
+        nueva_fecha = date(anyo, mes, dia)
+        self.__fecha = nueva_fecha
+
+    def mostrar_fecha(self):
+        return self.__fecha.strftime("%d/%m/%Y")
+
+fecha = FechaValidada(26, 11, 2026)
+
+try:
+    fecha.cambiar_fecha(31, 2, 2026)
+except ValueError:
+    print("No se ha cambiado la fecha: combinación inválida.")
+
+print(fecha.mostrar_fecha())
+```
+
+Salida:
+
+```text
+No se ha cambiado la fecha: combinación inválida.
+26/11/2026
+```
+
+Primero se calcula y valida `nueva_fecha`; solo después se asigna al atributo. Si falla la operación, la fecha anterior se mantiene. Si falla durante `__init__`, la llamada de construcción no devuelve una instancia inicializada correctamente.
+
+`date` también exige los tipos apropiados para sus componentes; no los convierte desde cualquier texto. Para una interfaz de entrada habría que decidir cómo convertir y comunicar esos errores.
+
+### 18.7. Un puente hacia property, sin cambiar el ejercicio
+
+En código Python también encontrarás `@property`, que permite asociar lectura y escritura con métodos manteniendo una sintaxis como `objeto.sueldo` y `objeto.sueldo = valor`. No aparece en los archivos nuevos y no hace falta para resolverlos. En estos apuntes se mantiene primero el estilo explícito de getters y setters de la profesora.
+
+## 19. Ejercicio 3: Empleado encapsulado y reglas de modificación
+
+**Fuente:** `Ejemplo14_POO/ejercicio3.py`.
+
+El enunciado pide una clase `Empleado` con nombre, sueldo igual o superior a `35000` y antigüedad como mucho `2026`. Después solicita crear un empleado, intentar cambiar el sueldo a `27000`, intentar cambiar la antigüedad a `2028` y mostrar la información.
+
+**Interpretación del dato:** aunque el atributo se llama `antiguedad`, los valores `2024` y `2028` indican que se está tratando como un año de incorporación, no como una cantidad de años trabajados. Esa lectura se deduce del ejemplo; el nombre no lo explica por sí solo.
+
+### 19.1. Solución de clase y resultado
+
+Se conserva el comportamiento del archivo, incluidos los valores iniciales y los nombres de los métodos.
+
+```python
+class Empleado:
+    def __init__(self, nombre, sueldo, antiguedad):
+        self.__nombre = ""
+        self.__sueldo = 0
+        self.__antiguedad = 0
+        self.setNombre(nombre)
+        self.setSueldo(sueldo)
+        self.setAntiguedad(antiguedad)
+
+    def getNombre(self):
+        return self.__nombre
+
+    def setNombre(self, nombre):
+        self.__nombre = nombre
+
+    def getSueldo(self):
+        return self.__sueldo
+
+    def setSueldo(self, sueldo):
+        if sueldo >= 35000:
+            self.__sueldo = sueldo
+        else:
+            print("El sueldo debe ser igual o superior a 35000")
+
+    def getAntiguedad(self):
+        return self.__antiguedad
+
+    def setAntiguedad(self, antiguedad):
+        if antiguedad <= 2026:
+            self.__antiguedad = antiguedad
+        else:
+            print("La antiguedad no puede ser superior a 2026")
+
+    def mostrarInfo(self):
+        return (
+            f"Nombre: {self.__nombre}, Sueldo {self.__sueldo}, "
+            f"Antiguedad: {self.__antiguedad}"
+        )
+
+empleado = Empleado("Pepito", 38000, 2024)
+empleado.setSueldo(27000)
+empleado.setAntiguedad(2028)
+print(empleado.mostrarInfo())
+```
+
+Salida:
+
+```text
+El sueldo debe ser igual o superior a 35000
+La antiguedad no puede ser superior a 2026
+Nombre: Pepito, Sueldo 38000, Antiguedad: 2024
+```
+
+| Operación | ¿Se acepta? | Valor que queda |
+|---|---|---|
+| Crear con sueldo `38000` | Sí. | `38000`. |
+| Crear con antigüedad `2024` | Sí. | `2024`. |
+| `setSueldo(27000)` | No. | Conserva `38000`. |
+| `setAntiguedad(2028)` | No. | Conserva `2024`. |
+| `setSueldo(35000)` | Sí: el límite está incluido. | `35000`. |
+| `setAntiguedad(2026)` | Sí: el límite está incluido. | `2026`. |
+
+El setter no «corrige» `27000` convirtiéndolo en `35000`: rechaza la modificación y deja el valor anterior.
+
+### 19.2. mostrarInfo ahora devuelve un texto
+
+En el ejercicio de `Cliente`, `mostrarInfo()` imprimía la información. En este ejercicio, un método con el mismo nombre utiliza `return`. Por eso se escribe `print(empleado.mostrarInfo())`.
+
+No deduzcas el retorno solo del nombre de un método: revisa su cuerpo. Aquí podrías guardar el resultado en una variable para utilizarlo después en un informe.
+
+### 19.3. Qué ocurre si la creación recibe datos inválidos
+
+Con `Empleado("Prueba", 27000, 2028)`, el original muestra los dos avisos, pero termina de crear el objeto. El sueldo y la antigüedad quedan en `0`, los valores que se asignaron antes de llamar a los setters.
+
+Esto significa que la regla «el sueldo debe ser al menos 35000» no se cumple para todas las instancias que permite construir la clase. Es el mismo problema de inicialización que aparecía en las fechas.
+
+La condición de antigüedad solo fija un máximo; no comprueba un mínimo, que sea un año entero ni que corresponda a una fecha razonable. El nombre no se valida. Es una práctica de setters con reglas concretas, no una validación completa de datos laborales.
+
+### 19.4. Ampliación: avisar con una excepción
+
+Si un dato inválido debe impedir la creación o modificación, un setter puede lanzar `ValueError`. El código que usa el objeto decide cómo comunicarlo. Esta versión es una mejora didáctica; no sustituye al archivo de la profesora.
+
+```python
+class EmpleadoValidado:
+    def __init__(self, nombre, sueldo, antiguedad):
+        self.__nombre = nombre
+        self.setSueldo(sueldo)
+        self.setAntiguedad(antiguedad)
+
+    def getSueldo(self):
+        return self.__sueldo
+
+    def setSueldo(self, sueldo):
+        if sueldo < 35000:
+            raise ValueError("El sueldo debe ser igual o superior a 35000.")
+        self.__sueldo = sueldo
+
+    def getAntiguedad(self):
+        return self.__antiguedad
+
+    def setAntiguedad(self, antiguedad):
+        if antiguedad > 2026:
+            raise ValueError("La antigüedad no puede ser superior a 2026.")
+        self.__antiguedad = antiguedad
+
+    def mostrarInfo(self):
+        return (
+            f"Nombre: {self.__nombre}, Sueldo: {self.__sueldo}, "
+            f"Antigüedad: {self.__antiguedad}"
+        )
+
+empleado = EmpleadoValidado("Pepito", 38000, 2024)
+
+try:
+    empleado.setSueldo(27000)
+except ValueError as error:
+    print(error)
+
+try:
+    empleado.setAntiguedad(2028)
+except ValueError as error:
+    print(error)
+
+print(empleado.mostrarInfo())
+
+try:
+    otro_empleado = EmpleadoValidado("Prueba", 27000, 2024)
+except ValueError:
+    print("No se ha completado la creación del segundo empleado.")
+```
+
+Las dos modificaciones inválidas no cambian los valores existentes y la creación inválida no llega a asignar una nueva instancia a `otro_empleado`. En este ejemplo los dos intentos de modificación tienen capturas separadas para que se ejecuten ambos; con un solo `try`, el primer fallo saltaría el resto de ese bloque.
+
+Esta mejora sigue suponiendo entradas numéricas apropiadas. No añade controles de todos los tipos posibles ni de todos los requisitos de un sistema de personal.
+
+## 20. Herencia: Empleado es una Persona
+
+**Fuentes:** `Ejemplo14_POO/herencia.py` y PDF, pp. 76–77.
+
+La **herencia** permite definir una clase utilizando otra como base y añadir o adaptar comportamiento. En el ejemplo, un empleado es una persona que además tiene sueldo.
+
+| Término | Clase del ejemplo |
+|---|---|
+| Clase base, superclase o clase padre | `Persona`. |
+| Clase derivada, subclase o clase hija | `Empleado`. |
+| Sintaxis de la relación | `class Empleado(Persona):`. |
+
+**Atención:** este `Empleado` y el del ejercicio 3 son ejemplos independientes. En el ZIP, la clase encapsulada no hereda de `Persona`, y la clase de `herencia.py` no incluye los setters ni las validaciones de sueldo y antigüedad. Python no combina automáticamente dos clases porque compartan nombre.
+
+### 20.1. Ejemplo completo
+
+La versión siguiente reproduce el funcionamiento del archivo y añade un espacio en el texto del sueldo para facilitar la lectura.
+
+```python
+class Persona:
+    def __init__(self, nombre, edad):
+        self.nombre = nombre
+        self.edad = edad
+
+    def mostrar_info(self):
+        return f"Nombre: {self.nombre}, Edad: {self.edad}"
+
+class Empleado(Persona):
+    def __init__(self, nombre, edad, sueldo):
+        super().__init__(nombre, edad)
+        self.sueldo = sueldo
+
+    def mostrar_info(self):
+        return f"{super().mostrar_info()}, Sueldo: {self.sueldo}"
+
+empleado = Empleado("Juan", 28, 37000)
+print(empleado.mostrar_info())
+print(isinstance(empleado, Empleado))
+print(isinstance(empleado, Persona))
+```
+
+Salida:
+
+```text
+Nombre: Juan, Edad: 28, Sueldo: 37000
+True
+True
+```
+
+Se crea una sola instancia de `Empleado`. La inicialización de la parte de persona y la del sueldo trabajan sobre ese mismo objeto; no se guarda una segunda persona dentro del empleado.
+
+### 20.2. Qué hace super().__init__
+
+Al llamar a `Empleado("Juan", 28, 37000)`:
+
+1. Se entra en `Empleado.__init__` con la nueva instancia como `self`.
+2. `super().__init__(nombre, edad)` ejecuta la inicialización de la base en esta jerarquía sencilla.
+3. Esa inicialización asigna `self.nombre` y `self.edad` a la misma instancia.
+4. Se continúa con `self.sueldo = sueldo` en el inicializador de `Empleado`.
+
+No escribes `super().__init__(self, nombre, edad)`: la llamada mediante `super()` ya enlaza el objeto. Pasar `self` otra vez añadiría un argumento que aquí no corresponde.
+
+**Precisión:** `super()` sigue el orden de resolución de métodos de la jerarquía. En esta herencia simple conduce a `Persona`; con herencia múltiple no debe entenderse como «siempre llama a un padre fijo».
+
+### 20.3. Si no defines inicializador en la subclase
+
+Puedes utilizar el heredado si basta para representar su estado:
+
+```python
+class Persona:
+    def __init__(self, nombre, edad):
+        self.nombre = nombre
+        self.edad = edad
+
+class Invitada(Persona):
+    pass
+
+invitada = Invitada("Ana", 32)
+print(invitada.nombre, invitada.edad)
+```
+
+Salida: `Ana 32`.
+
+Si defines un `__init__` propio en la subclase, Python utiliza ese método; no ejecuta además el de la base automáticamente. Debes llamar a `super().__init__(...)` cuando necesites la inicialización que este proporciona. De lo contrario, atributos como `nombre` podrían no existir al consultarlos.
+
+### 20.4. Sobrescribir un método
+
+`Empleado` define su propio `mostrar_info`, con el mismo nombre que el de `Persona`. Eso es **sobrescritura**: al llamar al método sobre el empleado, se usa su versión especializada.
+
+Dentro de esa versión, `super().mostrar_info()` obtiene el texto de la base y después se añade el sueldo. Así se amplía la descripción sin copiar su parte de nombre y edad.
+
+| Llamada dentro de Empleado.mostrar_info | Consecuencia en este ejemplo |
+|---|---|
+| `super().mostrar_info()` | Usa la implementación de la base y devuelve nombre y edad. |
+| `self.mostrar_info()` | Vuelve a entrar en la misma versión de `Empleado`; repetida sin salida produciría recursión. |
+| `print(super().mostrar_info())` sin devolver un resultado | Imprime el texto, pero no equivale a devolverlo al código que llama. |
+
+Sobrescribir no significa definir dos versiones para que Python elija según los argumentos. Esa otra idea se suele llamar sobrecarga; no es lo que está ocurriendo aquí.
+
+### 20.5. Composición y herencia se pueden combinar
+
+Un empleado **es una persona**, mientras que un cliente **tiene una dirección**. Son relaciones distintas. Una clase puede heredar de otra y, a la vez, conservar otros objetos como atributos.
+
+Por ejemplo, un artículo podría conservar una autora mediante composición y ofrecer una variante especializada mediante herencia. No hace falta utilizar herencia para cualquier relación entre entidades ni para evitar unas pocas líneas repetidas.
+
+El comentario del ZIP sobre heredar «recursos públicos» sirve como aproximación. Los nombres con `__` de la base no desaparecen, pero conservan su transformación vinculada a esa clase; escribir el mismo nombre `__dato` dentro de una subclase no referencia automáticamente el de la base. Para estos ejercicios, utiliza la interfaz pública prevista.
+
+## 21. Ejercicio 4: Figura, Circulo y Rectangulo
+
+**Fuente:** `Ejemplo14_POO/ejercicio4.py`.
+
+**Estado del original:** el archivo solo contiene el enunciado, sin clases implementadas. Pide una `Figura` con coordenadas `x`, `y` y un método `calcular_area` que lance una excepción, y dos subclases, `Circulo` y `Rectangulo`, que sobrescriban ese método.
+
+La solución siguiente es una propuesta de estudio añadida a estos apuntes. El radio, la base y la altura son los datos adicionales que elegimos para poder calcular las áreas; sus nombres y su validación no venían desarrollados en el archivo.
+
+### 21.1. Qué comparte cada figura
+
+| Clase | Datos | Comportamiento |
+|---|---|---|
+| `Figura` | `x`, `y`: posición de referencia. | Declara que existe una operación para calcular el área. |
+| `Circulo` | Posición y `radio`. | Área igual a pi por radio al cuadrado. |
+| `Rectangulo` | Posición, `base` y `altura`. | Área igual a base por altura. |
+
+En este ejercicio, mover las coordenadas no cambia el área: son datos de posición, no medidas del tamaño. Un círculo de radio 2 tiene la misma área en `(0, 0)` que en `(10, 20)`.
+
+### 21.2. Por qué lanzar NotImplementedError
+
+Una figura genérica no tiene aquí una fórmula concreta. Devolver `0` podría confundirse con un resultado calculado. Se lanza `NotImplementedError` para indicar que las subclases deben implementar esa operación.
+
+El enunciado menciona `raise Exception`; `NotImplementedError` es una excepción más específica para este propósito y pertenece a la familia de `Exception`. No se debe confundir con la constante `NotImplemented`.
+
+### 21.3. Solución completa y recorrido de varias figuras
+
+```python
+from math import pi
+
+class Figura:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def calcular_area(self):
+        raise NotImplementedError("La subclase debe calcular su área.")
+
+class Circulo(Figura):
+    def __init__(self, x, y, radio):
+        super().__init__(x, y)
+        if radio < 0:
+            raise ValueError("El radio no puede ser negativo.")
+        self.radio = radio
+
+    def calcular_area(self):
+        return pi * self.radio ** 2
+
+class Rectangulo(Figura):
+    def __init__(self, x, y, base, altura):
+        super().__init__(x, y)
+        if base < 0 or altura < 0:
+            raise ValueError("Las medidas no pueden ser negativas.")
+        self.base = base
+        self.altura = altura
+
+    def calcular_area(self):
+        return self.base * self.altura
+
+figuras = [
+    Circulo(0, 0, 2),
+    Rectangulo(10, 20, 3, 4),
+]
+
+for figura in figuras:
+    print(f"{type(figura).__name__}: área {figura.calcular_area():.2f}")
+
+try:
+    Figura(0, 0).calcular_area()
+except NotImplementedError as error:
+    print(error)
+```
+
+Salida:
+
+```text
+Circulo: área 12.57
+Rectangulo: área 12.00
+La subclase debe calcular su área.
+```
+
+`:.2f` presenta el resultado con dos decimales; no cambia la fórmula ni el valor que devuelve el método. Las unidades del área son las de longitud al cuadrado: si las medidas se expresan en metros, el área se expresa en metros cuadrados.
+
+Esta propuesta admite medidas de valor cero y rechaza las negativas. Es una decisión de la solución añadida, no una condición explícita del enunciado. Los atributos siguen siendo públicos: si después asignas un radio negativo directamente, estarías evitando la comprobación de `__init__`. Para mantener la regla en futuras modificaciones necesitarías controlar también esos cambios.
+
+### 21.4. Polimorfismo: misma llamada, cálculo distinto
+
+El bucle usa siempre `figura.calcular_area()`. Cuando el objeto es un círculo se ejecuta su fórmula; cuando es un rectángulo, se ejecuta la otra. A este comportamiento lo llamamos **polimorfismo**.
+
+No hay que introducir en ese bucle un `if` para preguntar el tipo de cada objeto y decidir la fórmula. Cada clase se ocupa de su operación. Esta capacidad resulta útil cuando varias variantes deben ofrecer una interfaz común.
+
+En Python también puede aprovecharse una interfaz común sin herencia explícita. Para este ejercicio se utiliza la jerarquía solicitada en el enunciado.
+
+### 21.5. No es todavía una clase abstracta formal
+
+Con la solución anterior **sí puedes crear** `Figura(0, 0)`. La excepción aparece al llamar a `calcular_area()`, no al construir la figura.
+
+Más adelante podrías estudiar `abc.ABC` y `@abstractmethod` para impedir la creación de ciertas clases incompletas. No son necesarios para cumplir este enunciado y no aparecen en el ZIP.
+
+## 22. Aplicación a tu ámbito: varias formas de preparar un borrador
+
+**Complemento opcional.** El ejemplo de figuras prepara una idea útil para tu pipeline editorial: ofrecer una misma operación con distintas implementaciones. Por ejemplo, varios preparadores pueden recibir un texto y producir una salida, cada uno con una transformación diferente.
+
+```python
+class Preparador:
+    def preparar(self, texto):
+        raise NotImplementedError("Falta implementar la preparación.")
+
+class LimpiadorEspacios(Preparador):
+    def preparar(self, texto):
+        return " ".join(texto.split())
+
+class CreadorEntradilla(Preparador):
+    def __init__(self, limite_palabras):
+        if limite_palabras <= 0:
+            raise ValueError("El límite debe ser positivo.")
+        self.limite_palabras = limite_palabras
+
+    def preparar(self, texto):
+        palabras = texto.split()
+        return " ".join(palabras[:self.limite_palabras])
+
+texto = "  Una entrevista   necesita revisión antes de publicarse.  "
+preparadores = [LimpiadorEspacios(), CreadorEntradilla(4)]
+
+for preparador in preparadores:
+    print(preparador.preparar(texto))
+```
+
+Salida:
+
+```text
+Una entrevista necesita revisión antes de publicarse.
+Una entrevista necesita revisión
+```
+
+El bucle llama siempre a `preparar(texto)`, aunque cada objeto aplique un comportamiento distinto. El creador de entradillas conserva una configuración propia, `limite_palabras`, que sus métodos pueden consultar después.
+
+Este segundo preparador solo recorta palabras: no resume el significado ni genera una entradilla periodística real. El ejemplo sirve para practicar la interfaz común. En una aplicación podrías combinar estos componentes con un objeto que represente el artículo, en lugar de hacer que el artículo herede de cada transformación.
+
+Observa también que ambos reciben el texto original. Si quisieras una cadena de transformaciones, tendrías que asignar el resultado de un paso como entrada del siguiente. Un bucle sobre varios objetos no crea automáticamente ese encadenamiento.
+
+### 22.1. Prácticas breves para comprobar que lo has entendido
+
+1. En `FechaEncapsulada`, ¿qué devuelve `getMes()` después de pasar un mes inválido al inicializador? **Respuesta:** `0` en esta implementación, porque el setter rechaza el dato y no sustituye el valor inicial.
+2. Si `setSueldo(27000)` solo imprime un aviso, ¿se interrumpe el programa? **Respuesta:** no; termina el método y continúa la ejecución.
+3. Si el setter lanza `ValueError`, ¿se ejecutan las siguientes líneas del mismo `try`? **Respuesta:** no; se busca una captura compatible y se omite lo que quedaba del bloque.
+4. En el ejemplo de herencia, ¿cuántos objetos crea `Empleado("Juan", 28, 37000)`? **Respuesta:** una instancia; `super().__init__` inicializa parte de sus datos.
+5. ¿Qué área tiene `Rectangulo(10, 20, 3, 4)`? **Respuesta:** `12`; las coordenadas no se multiplican para calcularla.
+6. ¿Podemos construir `Figura(0, 0)` con la solución propuesta? **Respuesta:** sí; falla al pedir su área genérica.
+7. ¿Por qué no se necesitan condiciones por tipo en el bucle de figuras? **Respuesta:** la llamada al método se resuelve según la implementación del objeto.
+
+## 23. Qué queda pendiente en el módulo 5
+
+La revisión del 30 de noviembre integra los siete archivos Python actuales del ejemplo 14. Los temas siguientes se sitúan a partir del PDF general; no se atribuyen al ZIP ejemplos que todavía no contiene.
+
+| Tema | Páginas del PDF | Estado en estos apuntes |
+|---|---|---|
+| Clases, objetos y composición | 69–72 | Desarrollados en los apartados 1–17. |
+| Encapsulamiento | 73–75 | Ampliado con `FechaEncapsulada` y el ejercicio 3, apartados 18–19. |
+| Herencia simple | 76–77 | Ampliada con `Persona` y `Empleado`, apartado 20. |
+| Sobrescritura y figuras | Ampliación práctica del ZIP | El ejercicio 4 solo trae el enunciado; se ofrece una solución propia en el apartado 21. |
+| Herencia múltiple | 78–79 | Orientación: no hay un ejemplo nuevo correspondiente en el ZIP revisado. |
+| Ficheros | 80–83 | Pendiente de integrar cuando corresponda a la parte de archivos. |
+
+Python permite clases con varias bases. Eso añade la necesidad de entender el orden de resolución de métodos; no hace falta implementarlo para resolver los cuatro ejercicios de POO disponibles. Los ejemplos de esta ampliación utilizan herencia simple.
+
+Los apuntes conservan la parte inicial del 25 de noviembre. Las explicaciones nuevas distinguen la solución original, sus límites y las propuestas añadidas para estudiar.
+
+
+## 24. Repaso de ideas y correcciones
+
+### 24.1. Qué deberías poder hacer con esta parte
 
 - Definir una clase sencilla y crear dos instancias con datos distintos.
 - Explicar qué referencia `self` durante una llamada.
@@ -1156,8 +1763,14 @@ Por ejemplo, una inscripción tiene un participante y un taller; no es un subtip
 - Leer una expresión como `cliente.direccion.poblacion`.
 - Reconocer cuándo dos nombres o atributos referencian el mismo objeto.
 - Combinar listas y diccionarios con objetos de tus clases.
+- Distinguir atributos públicos, nombres de uso interno y nombres transformados con `__`.
+- Leer getters y setters y seguir una modificación aceptada o rechazada.
+- Identificar cuándo una validación solo muestra un aviso y cuándo lanza una excepción.
+- Explicar por qué una creación inválida puede dejar valores de respaldo en el código original.
+- Crear una subclase, utilizar `super()` y sobrescribir un método.
+- Resolver el ejercicio de figuras y explicar el polimorfismo del bucle.
 
-### 19.2. Correcciones y precisiones del material
+### 24.2. Correcciones y precisiones del material
 
 | Idea que puede confundir | Formulación para estudiar |
 |---|---|
@@ -1172,8 +1785,16 @@ Por ejemplo, una inscripción tiene un participante y un taller; no es un subtip
 | «Las anotaciones obligan al tipo». | Describen lo esperado; no validan ni convierten por sí solas. |
 | «Asignar una dirección la copia». | Se conserva una referencia al objeto recibido. |
 | «Crear un objeto lo guarda». | Los ejemplos conservan estado en memoria; guardar en archivos requerirá otras instrucciones. |
+| «Un atributo con __ es inaccesible desde fuera». | El nombre se transforma; no existe una barrera absoluta de acceso. |
+| «Poner todo privado garantiza que los datos sean válidos». | Las reglas dependen de la validación y de cómo se inicializa el estado. |
+| «Un setter siempre cambia el dato». | Puede rechazarlo; en el original conserva el valor anterior y muestra un aviso. |
+| «Mostrar un error impide crear el objeto». | Un `print` no interrumpe la construcción; una excepción sin atender sí impide que esa llamada entregue normalmente la instancia. |
+| «Las dos clases Empleado del ZIP son la misma». | Son ejemplos independientes, con atributos y comportamiento diferentes. |
+| «Super crea otro objeto». | En estos ejemplos llama a métodos de la jerarquía sobre la misma instancia. |
+| «La base se inicializa automáticamente además de mi __init__». | Si defines uno nuevo, debes llamar a la inicialización de la base cuando la necesites. |
+| «NotImplementedError impide instanciar Figura». | En la propuesta, se lanza al llamar al área genérica; crear la instancia sigue siendo posible. |
 
-### 19.3. Chuleta de sintaxis
+### 24.3. Chuleta de sintaxis
 
 ```text
 class NombreClase:
@@ -1189,28 +1810,38 @@ objeto.dato = "otro valor"        # Modificar el atributo.
 resultado = objeto.obtener_dato() # Llamar y recoger el retorno.
 ```
 
-Si sabes explicar de dónde sale cada nombre de esa plantilla y qué objeto se consulta en cada punto, tienes la base necesaria para seguir con composición, encapsulamiento y herencia.
+Esta plantilla resume el acceso básico. Para completar el repaso, explica cómo añadirías validación a una modificación, qué hace `super().__init__` y por qué el mismo bucle puede calcular áreas de figuras distintas.
 
-## 20. Fuentes y mapa del material integrado
+## 25. Fuentes y mapa del material integrado
 
 | Fuente | Contenido utilizado | Dónde se desarrolla |
 |---|---|---|
 | `IFCD0062 Fundamentos programacion Python.pdf`, p. 68 | Inicio y alcance del módulo 5. | Introducción y mapa de continuación. |
 | PDF, pp. 69–70 | Clase, objeto, instancia, inicialización y ejemplo `Punto`. | Apartados 1–6 y 13. |
 | PDF, pp. 71–72 | Composición y ejemplo `Triangulo` con tres puntos. | Apartados 11–13. |
-| PDF, pp. 73–79 | Encapsulamiento, herencia y herencia múltiple. | Solo orientación en el apartado 18. |
-| PDF, pp. 80–83 | Ficheros. | Solo ubicación para una ampliación posterior. |
+| PDF, pp. 73–75 | Encapsulamiento. | Apartados 18–19, relacionados con los ejemplos nuevos. |
+| PDF, pp. 76–77 | Herencia. | Apartado 20. |
+| PDF, pp. 78–79 | Herencia múltiple. | Orientación en el apartado 23. |
+| PDF, pp. 80–83 | Ficheros. | Ubicación en el apartado 23 para una ampliación posterior. |
 | `Ejemplo14_POO/clases_objetos.py` | `Persona`, atributos, cambio de valores, método con retorno y método que imprime. | Apartados 2–7. |
 | `Ejemplo14_POO/ejercicio1.py` | Calculadora con operandos por llamada y gestión de errores. | Apartado 8. |
 | `Ejemplo14_POO/ejercicio2.py` | `Cliente`, `Direccion` y composición. | Apartados 10–12. |
+| `Ejemplo14_POO/encapsulacion.py` | `Fecha`, `FechaEncapsulada`, getters, setters y acceso a `__mes`. | Apartado 18; se identifica el `AttributeError` del original. |
+| `Ejemplo14_POO/ejercicio3.py` | Empleado encapsulado, límites de sueldo y antigüedad y retorno de `mostrarInfo`. | Apartado 19; original y mejora diferenciados. |
+| `Ejemplo14_POO/herencia.py` | `Persona`, `Empleado`, `super()` y sobrescritura. | Apartado 20. |
+| `Ejemplo14_POO/ejercicio4.py` | Solo enunciado de figuras. | Apartado 21; solución propia añadida, no incluida en el ZIP. |
 | [modulo5.md](modulo5.md) | Tus explicaciones y analogías de clase. | Integradas y precisadas en el documento. |
 | [ejercicio5-1.py](ejercicio5-1.py) | Calculadora con estado y parámetros redundantes. | Apartado 9. |
 | [ejercicio5-2.py](ejercicio5-2.py) | Dos versiones de `Cliente`, duda sobre la llamada al método y composición. | Apartados 7 y 10–12. |
 
-Se han comprobado además tres precisiones con la documentación oficial de Python: el papel de `__init__` frente a `__new__`, el enlace entre método e instancia y el alcance del prefijo `__`.
+Como apoyo a las precisiones técnicas se utiliza la documentación oficial de Python: inicialización, métodos, transformación de nombres, herencia, `super()`, `NotImplementedError` y `property`.
 
 - [Tutorial oficial: objetos método](https://docs.python.org/es/3/tutorial/classes.html#method-objects).
 - [Referencia oficial: object.__init__](https://docs.python.org/es/3/reference/datamodel.html#object.__init__).
 - [Tutorial oficial: variables privadas](https://docs.python.org/es/3/tutorial/classes.html#private-variables).
+- [Tutorial oficial: herencia](https://docs.python.org/es/3/tutorial/classes.html#inheritance).
+- [Referencia oficial: super](https://docs.python.org/es/3/library/functions.html#super).
+- [Referencia oficial: NotImplementedError](https://docs.python.org/es/3/library/exceptions.html#NotImplementedError).
+- [Referencia oficial: property](https://docs.python.org/es/3/library/functions.html#property).
 
-Los ejemplos de curso, borrador editorial, taller e inscripción y el diagnóstico del coche son ampliaciones didácticas. Las soluciones adaptadas se ofrecen para estudiar; no se ha modificado ningún archivo original de la profesora ni tus ejercicios.
+Los ejemplos de curso, borrador editorial, taller e inscripción, el diagnóstico del coche, las propuestas de fecha y empleado validados, la solución de figuras y los preparadores editoriales son ampliaciones didácticas. Las soluciones adaptadas se ofrecen para estudiar; no se ha modificado ningún archivo original de la profesora ni tus ejercicios.

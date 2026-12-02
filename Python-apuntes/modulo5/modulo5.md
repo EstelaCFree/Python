@@ -47,3 +47,63 @@ persona.mostrar_info()
 
 ##Composición
 
+
+
+
+##ficheros
+#ESCRITURA
+ruta absoluta
+fichero = open('/ruta/fichero.txt', 'wt', encoding='utf-8')
+wt es el modo de apertura: write text, es decir, escribir en un archivo de texto.
+utf-8 es para que no dé problemas las ñ y tildes
+
+texto = 'Esto es una prueba'
+fichero.write(texto)
+fichero.close()
+
+Se utiliza la función raw para no tener problemas con las barras entre windows o mac, que son / o \\ 
+Para eso se pone r antes de la ruta:
+fichero = open(r'/ruta/fichero.txt', 'wt', encoding='utf-8')
+
+ruta relativa
+fichero = open('fichero.txt', 'wt', encoding='utf-8')
+te lo guarda en la carpeta general del proyecto donde estas.
+
+Importante siempre cerrarlo. Con try-except-else-finally:
+
+try:
+    fichero = open('fichero.txt', 'wt', encoding='utf-8')
+except:
+    print('Error al abrir el fichero')
+else:
+    texto = 'Esto es una prueba'
+    fichero.write(texto)
+finally:
+    fichero.close()
+
+#LECTURA
+
+- leer todo el contenido
+texto = fichero.read()
+print(texto)
+
+lineas = texto.splitlines()
+print(lineas) 
+Te devuelve cada línea como un elemento de una lista
+
+lineas= fichero.readlines()
+print(lineas)
+También es una lista. 
+Pero cuidado, al haber leído una vez todo el cursor está al final, y sino hago nada me daría una lista vacía porque está al final.
+Habría que poner el cursor al inicio con
+
+fichero.seek(0) 
+
+Otra forma de que me quede una lista con cada línea como un elemento sería
+fichero.seek(0)
+lista = list(fichero)
+print(lista)
+
+Y siempre al final, cerrar el fichero 
+fichero.close()
+
