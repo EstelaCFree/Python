@@ -39,7 +39,7 @@ cd Python-clase
 
 git add Python-apuntes/
 
-git commit -m "Inicio modulo 4 y cierre del 3 apuntes incluidos"
+git commit -m "Cierre del curso apuntes incluidos"
 
 git push origin main
 
